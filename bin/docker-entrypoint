@@ -1,10 +1,8 @@
-#!/bin/bash -e
+#!/usr/bin/env ruby
 
-# If running the rails server then create or migrate existing database
-if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
-  ./bin/rails db:prepare
-  # Apply staff roles from JACKPOT_*_EMAILS (Coolify / container env) on each deploy
-  ./bin/rails jackpot:sync_roles_from_env
-fi
+if ARGV.last(2) == ["./bin/rails", "server"]
+  system("ruby", "./bin/rails", "db:prepare") || exit(1)
+  system("ruby", "./bin/rails", "jackpot:sync_roles_from_env") || exit(1)
+end
 
-exec "${@}"
+exec(*ARGV)
