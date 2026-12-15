@@ -18,6 +18,8 @@ class Airtable::AdminForceSyncJob < ApplicationJob
   ].freeze
 
   def perform
+    return unless Rails.configuration.x.airtable_sync
+
     Thread.current[:airtable_admin_full_sync] = true
     YswsProjectSubmission.ensure_rows_for_shipped_projects!
 

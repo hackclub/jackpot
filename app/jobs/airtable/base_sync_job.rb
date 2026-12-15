@@ -23,6 +23,8 @@ class Airtable::BaseSyncJob < ApplicationJob
   end
 
   def perform
+    return unless Rails.configuration.x.airtable_sync
+
     @sync_log = []
     log("Starting #{self.class.name}")
     log("API token present: #{api_token.present?}")
