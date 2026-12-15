@@ -238,8 +238,8 @@ class AdminController < ApplicationController
   def force_airtable_sync
     token = Rails.application.credentials&.airtable&.acces_token || ENV["AIRTABLE_API_KEY"]
     base = Rails.application.credentials&.airtable&.base_id || ENV["AIRTABLE_BASE_ID"]
-    unless token.present? && base.present?
-      redirect_to admin_airtable_sync_path, alert: "Airtable credentials are missing; cannot run sync."
+    unless Rails.configuration.x.airtable_sync && token.present? && base.present?
+      redirect_to admin_airtable_sync_path, alert: "Airtable sync is disabled or credentials are missing; cannot run sync."
       return
     end
 

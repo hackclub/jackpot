@@ -166,6 +166,8 @@ class Airtable::BaseSyncJob < ApplicationJob
   end
 
   def airtable_configured?
+    return false unless Rails.configuration.x.airtable_sync
+
     api_token.present? && base_id.present?
   end
 end

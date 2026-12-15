@@ -2,10 +2,6 @@ default: &default
   dispatchers:
     - polling_interval: 5
       batch_size: 500
-      recurring_tasks:
-        airtable_rsvp_sync:
-          class: Airtable::RsvpSyncJob
-          schedule: every hour
   workers:
     - queues: "*"
       threads: 3

@@ -15,39 +15,3 @@ production:
     schedule: every hour at minute 12
   # Airtable: primary path is per-row Airtable::PushRecordJob on create/update. These tasks re-run each sync job
   # every 5m (batch size 50/table in BaseSyncJob) as a safety net if a push was missed or failed.
-  airtable_user_sync:
-    class: Airtable::UserSyncJob
-    queue: literally_whenever
-    schedule: every 5 minutes
-  airtable_project_sync:
-    class: Airtable::ProjectSyncJob
-    queue: literally_whenever
-    schedule: every 5 minutes
-  airtable_rsvp_sync:
-    class: Airtable::RsvpSyncJob
-    queue: literally_whenever
-    schedule: every 5 minutes
-  airtable_shop_order_sync:
-    class: Airtable::ShopOrderSyncJob
-    queue: literally_whenever
-    schedule: every 5 minutes
-  airtable_shop_item_sync:
-    class: Airtable::ShopItemSyncJob
-    queue: literally_whenever
-    schedule: every 5 minutes
-  airtable_journal_entry_sync:
-    class: Airtable::JournalEntrySyncJob
-    queue: literally_whenever
-    schedule: every 5 minutes
-  airtable_project_comment_sync:
-    class: Airtable::ProjectCommentSyncJob
-    queue: literally_whenever
-    schedule: every 5 minutes
-  airtable_shop_item_request_sync:
-    class: Airtable::ShopItemRequestSyncJob
-    queue: literally_whenever
-    schedule: every 5 minutes
-  airtable_shipped_project_sync:
-    class: Airtable::ShippedProjectSyncJob
-    queue: literally_whenever
-    schedule: every 5 minutes

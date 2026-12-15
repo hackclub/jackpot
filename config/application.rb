@@ -40,6 +40,7 @@ module Jackpot
     config.x.ship_closed = false
 
     config.x.read_only = true
+    config.x.airtable_sync = false
     config.middleware.use ReadOnlyMode
 
     # Track per-request cache hits and misses via ActiveSupport::Notifications

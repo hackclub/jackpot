@@ -41,6 +41,8 @@ class Airtable::PushRecordJob < ApplicationJob
     end
 
     def configured?
+      return false unless Rails.configuration.x.airtable_sync
+
       token = Rails.application.credentials&.airtable&.acces_token || ENV["AIRTABLE_API_KEY"]
       base = Rails.application.credentials&.airtable&.base_id || ENV["AIRTABLE_BASE_ID"]
       token.present? && base.present?
