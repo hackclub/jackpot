@@ -26,7 +26,8 @@ RUN apt-get update -qq && \
       pkg-config \
       libpq-dev \
       libpq5 \
-      libvips && \
+      libvips \
+      tzdata && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 COPY Gemfile Gemfile.lock ./
@@ -42,11 +43,12 @@ RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
 
 # The runtime image has no apt or shell, so copy the shared libraries libpq and libvips need
 RUN mkdir /deps && \
-    for lib in $(ldd /usr/lib/*-linux-gnu/libvips.so.42 /usr/lib/*-linux-gnu/libpq.so.5 | awk '/=>/ {print $3}' | sort -u); do \
+    for lib in $(ls /usr/lib/*-linux-gnu/libvips.so.42 /usr/lib/*-linux-gnu/libpq.so.5) \
+               $(ldd /usr/lib/*-linux-gnu/libvips.so.42 /usr/lib/*-linux-gnu/libpq.so.5 | awk '/=>/ {print $3}' | sort -u); do \
       dir=$(dirname "$(realpath "$lib")"); \
       mkdir -p "/deps$dir" && cp -L "$lib" "/deps$dir/"; \
     done && \
-    (cp -a --parents /usr/lib/*-linux-gnu/vips-modules-* /deps 2>/dev/null || true) && \
+    mkdir -p /deps/usr/share && cp -a /usr/share/zoneinfo /deps/usr/share/ && \
     chown -R 65532:65532 db log tmp
 
 # Stage 2: hardened runtime image (no shell, no package manager, non-root)
@@ -58,6 +60,7 @@ ENV RAILS_ENV="production" \
     BUNDLE_DEPLOYMENT="1" \
     BUNDLE_PATH="/usr/local/bundle" \
     BUNDLE_WITHOUT="development" \
+    BUNDLE_VERSION="system" \
     SOLID_QUEUE_IN_PUMA="1"
 
 COPY --from=build /deps/ /

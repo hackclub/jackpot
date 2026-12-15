@@ -7,7 +7,11 @@ Rails.application.config.server_start_time = Time.current
 Rails.application.config.git_version = if File.exist?(Rails.root.join("REVISION"))
   File.read(Rails.root.join("REVISION")).strip[0..7]
 else
-  `git rev-parse --short HEAD 2>/dev/null`.strip.presence || "unknown"
+  begin
+    `git rev-parse --short HEAD 2>/dev/null`.strip.presence || "unknown"
+  rescue Errno::ENOENT
+    "unknown"
+  end
 end
 
 # Track DB queries per request via ActiveSupport::Notifications
