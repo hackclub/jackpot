@@ -49,7 +49,7 @@ RUN mkdir /deps && \
       mkdir -p "/deps$dir" && cp -L "$lib" "/deps$dir/"; \
     done && \
     mkdir -p /deps/usr/share && cp -a /usr/share/zoneinfo /deps/usr/share/ && \
-    chown -R 65532:65532 db log tmp
+    mkdir -p log tmp storage && chown -R 65532:65532 db log tmp storage
 
 # Stage 2: hardened runtime image (no shell, no package manager, non-root)
 FROM dhi.io/ruby:$RUBY_VERSION
