@@ -162,7 +162,6 @@ GEM
     faraday-net_http_persistent (2.3.1)
       faraday (~> 2.5)
       net-http-persistent (>= 4.0.4, < 5)
-    ffi (1.17.4)
     ffi (1.17.4-aarch64-linux-gnu)
     ffi (1.17.4-aarch64-linux-musl)
     ffi (1.17.4-arm-linux-gnu)
@@ -238,7 +237,6 @@ GEM
     marcel (1.2.1)
     matrix (0.4.3)
     mini_mime (1.1.5)
-    mini_portile2 (2.8.9)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
@@ -276,9 +274,6 @@ GEM
     net-ssh (7.3.10)
       logger
     nio4r (2.7.5)
-    nokogiri (1.19.7)
-      mini_portile2 (~> 2.8.2)
-      racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-musl)
@@ -319,9 +314,6 @@ GEM
       actionpack (>= 4.2)
       omniauth (~> 2.0)
     ostruct (0.6.3)
-    paper_trail (17.0.0)
-      activerecord (>= 7.1)
-      request_store (~> 1.4)
     parallel (2.3.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
@@ -335,7 +327,6 @@ GEM
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
-    prism (2.3.0)
     prism (2.3.0-aarch64-linux-gnu)
     prism (2.3.0-aarch64-linux-musl)
     prism (2.3.0-arm-linux-gnu)
@@ -411,8 +402,6 @@ GEM
     regexp_parser (2.13.4)
     reline (0.8.0)
       io-console (~> 0.9)
-    request_store (1.7.0)
-      rack (>= 1.4)
     rexml (3.4.8)
     rubocop (1.93.0)
       json (>= 2.3)
@@ -462,11 +451,6 @@ GEM
     snaky_hash (2.0.9)
       hashie (>= 0.1.0, < 6)
       version_gem (~> 1.1, >= 1.1.16)
-    solid_cable (4.1.0)
-      actioncable (>= 7.2)
-      activejob (>= 7.2)
-      activerecord (>= 7.2)
-      railties (>= 7.2)
     solid_cache (1.0.10)
       activejob (>= 7.2)
       activerecord (>= 7.2)
@@ -554,7 +538,6 @@ DEPENDENCIES
   omniauth
   omniauth-hack_club!
   omniauth-rails_csrf_protection
-  paper_trail
   pg (~> 1.1)
   propshaft
   puma (>= 5.0)
@@ -563,7 +546,6 @@ DEPENDENCIES
   rubocop-rails-omakase
   ruby-vips (~> 2.3)
   selenium-webdriver
-  solid_cable
   solid_cache
   solid_queue
   stimulus-rails

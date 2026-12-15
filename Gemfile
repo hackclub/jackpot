@@ -24,16 +24,12 @@ gem "jbuilder"
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
-# Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
+# Use the database-backed adapters for Rails.cache and Active Job
 gem "solid_cache"
 gem "solid_queue"
-gem "solid_cable"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
-
-# Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
-gem "kamal", require: false
 
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
 gem "thruster", require: false
@@ -49,7 +45,6 @@ gem "flipper-active_record"
 gem "flipper-ui"
 gem "lockbox"
 gem "pundit", "~> 2.5"
-gem "paper_trail"
 # Business intelligence and data exploration [https://github.com/ankane/blazer]
 gem "blazer"
 
@@ -71,6 +66,7 @@ group :development, :test do
 end
 
 group :development do
+  gem "kamal", require: false
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
